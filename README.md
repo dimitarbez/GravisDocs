@@ -48,6 +48,6 @@ After review and a successful build of `main`, test the production preview. Run 
 
 ## License and credits
 
-The [MIT license](LICENSE) covers the GravisDocs website code only. Build guide text, photography, schematic, CAD and STL models, and G-code retain their existing rights. Contact the [maintainer](https://github.com/dimitarbez) about reusing those materials.
+The [MIT license](LICENSE) covers the GravisDocs website code only. Build guide text, branding, photography, schematic, CAD and STL models, and G-code retain their existing rights. Contact the [maintainer](https://github.com/dimitarbez) about reusing those materials.
 
 Third-party notices are included for [shadcn/ui](public/licenses/shadcn-ui.txt) and the [Space Grotesk typeface](public/licenses/space-grotesk.txt). The Pi application and Mega firmware are maintained in their own repositories, which carry their own licensing information.
