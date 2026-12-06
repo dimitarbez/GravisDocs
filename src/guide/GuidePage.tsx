@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, List } from "lucide-react"
-import { Link, NavLink, Navigate, useParams } from "react-router-dom"
+import { Link, NavLink, Navigate, useLocation, useParams } from "react-router-dom"
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { chapters, chapterUrl } from "./chapters"
 import { GuideContent } from "./GuideContent"
@@ -18,10 +18,11 @@ function ChapterLinks({ inSheet = false }: { inSheet?: boolean }) {
 }
 
 function ChapterIndex({ chapter }: { chapter: (typeof chapters)[number] }) {
+  const { search } = useLocation()
   return (
     <nav className="chapter-index" aria-label="On this page">
       <strong>On this page</strong>
-      {chapter.sections.map(([id, title]) => <Link to={chapterUrl(chapter.id, id)} key={id}>{title}</Link>)}
+      {chapter.sections.map(([id, title]) => <Link to={{ pathname: chapterUrl(chapter.id), search, hash: `#${id}` }} key={id}>{title}</Link>)}
     </nav>
   )
 }

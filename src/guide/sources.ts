@@ -13,5 +13,11 @@ export const source = {
   pixels: `${firmwareRepo}/blob/${firmwareRevision}/lib/Lighting/src/Lighting.h`,
   servo: `${firmwareRepo}/blob/${firmwareRevision}/lib/CustomServo/src/CustomServo.cpp`,
   camera: "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+  megaPinout: "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+  megaPower: "https://docs.arduino.cc/learn/electronics/power-pins/",
+  l298: "https://www.st.com/resource/en/datasheet/l298.pdf",
+  dht: "https://learn.adafruit.com/dht/connecting-to-a-dhtxx-sensor",
+  neopixel: "https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices",
+  piPower: "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply",
   platformio: "https://docs.platformio.org/en/stable/quickstart.html",
 }

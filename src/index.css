@@ -167,14 +167,16 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; font-
 .chapter-pagination a:hover { text-decoration: underline; }
 .next-chapter { margin-left: auto; }
 
-.wiring-diagram { display: grid; grid-template-columns: minmax(0, 1fr) minmax(104px, .72fr) minmax(0, 1fr); gap: 12px 20px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 20px; background: #13171e; }
-.wiring-node { position: relative; display: flex; align-items: center; gap: 8px; border-radius: 6px; border: 1px solid #3b485c; padding: 8px; min-width: 0; min-height: 51px; background: var(--surface); text-align: left; font-size: .86rem; line-height: 1.19; }
+.wiring-reference { margin-top: 13px; }
+.wiring-content { min-width: 0; }
+.wiring-diagram { display: grid; grid-template-columns: minmax(0, 1fr) minmax(104px, .72fr) minmax(0, 1fr); gap: 12px 20px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 20px; background-color: #13171e; background-image: linear-gradient(#adc5ff08 1px, transparent 1px), linear-gradient(90deg, #adc5ff08 1px, transparent 1px); background-size: 20px 20px; }
+.wiring-node { position: relative; display: flex; align-items: center; gap: 8px; border-radius: 6px; border: 1px solid #3b485c; padding: 8px; min-width: 0; min-height: 56px; background: var(--surface); text-align: left; font-size: .86rem; line-height: 1.19; transition: background-color 160ms, border-color 160ms; }
 .wiring-node :is(strong, small) { display: block; }
 .wiring-node small { margin-top: 4px; color: var(--muted); font-size: .77rem; }
 .wiring-node svg { flex: none; color: var(--blue); }
 .wiring-node:hover, .wiring-node[aria-pressed="true"] { background: var(--selected); border-color: var(--blue); }
 .wiring-node::after { content: ""; position: absolute; width: 20px; height: 1px; background: #54617a; top: 50%; }
-.wiring-node[aria-pressed="true"]::after { background: var(--blue); }
+.wiring-node[aria-pressed="true"]::after { background: var(--blue); box-shadow: 0 0 7px #80afffaa; }
 .wiring-usb { grid-area: 1 / 2; justify-content: center; }
 .wiring-usb::after { width: 1px; height: 12px; inset: 100% auto auto 50%; }
 .wiring-front-motors { grid-area: 2 / 1; }
@@ -189,9 +191,59 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; font-
 .wiring-board svg, .wiring-board span { color: var(--blue); }
 .wiring-board span { font: .81rem ui-monospace, monospace; }
 .pin-table { border-collapse: collapse; width: 100%; text-align: left; font-size: .91rem; }
-.pin-table th, .pin-table td { border-bottom: 1px solid var(--line); padding: 8px 7px; vertical-align: top; }
+.pin-table th, .pin-table td { border-bottom: 1px solid var(--line); padding: 8px 7px; vertical-align: middle; overflow-wrap: anywhere; }
 .pin-table thead th { background: var(--surface); font-weight: 650; }
-.pin-table tbody th { font-weight: 500; }
+.pin-table tbody th { font-weight: 550; padding-block: 1px; }
+.pin-table tbody tr[data-selected="true"] { background: #1c283c; }
+.pin-table th button { display: block; text-align: left; width: 100%; min-height: 40px; border-radius: 4px; }
+.pin-table th button:hover, .pin-table th button[aria-pressed="true"] { color: var(--blue); }
+.pin-table th button:focus-visible { outline-offset: 1px; }
+
+.wire-detail { margin: 14px 0 12px; padding: 12px; border: 1px solid #3b4c67; border-radius: 7px; background: #151e2c; animation: guide-step-in 240ms ease-out both; }
+.wire-detail-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(55px, .74fr) minmax(0, 1fr); align-items: center; }
+.wire-end { display: grid; gap: 2px; align-content: center; min-height: 66px; padding: 7px 9px; border: 1px solid #3b4c67; background: #1b2639; border-radius: 6px; line-height: 1.25; }
+.wire-end span, .wire-link span { color: var(--muted); font-size: .75rem; }
+.wire-end strong { font-size: .93rem; overflow-wrap: anywhere; }
+.wire-link { position: relative; display: grid; place-items: center; min-width: 0; text-align: center; line-height: 1.15; }
+.wire-link svg { display: block; width: 100%; height: 16px; overflow: visible; }
+.wire-link path { fill: none; vector-effect: non-scaling-stroke; }
+.wire-link-base { stroke: #638acb; stroke-width: 2; }
+.wire-link-pulse { stroke: #d3e5ff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 92; animation: wire-traverse 900ms linear 3 both; }
+.wire-link-pulse[data-flow="both"] { animation-direction: alternate; }
+.wire-link span { position: absolute; top: 18px; right: 2px; left: 2px; overflow-wrap: anywhere; }
+.wire-detail-inner > p { grid-column: 1 / -1; margin-bottom: 0; font-size: .91rem; }
+@keyframes wire-traverse { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
+@keyframes guide-step-in { from { opacity: .5; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+.divider-example { display: grid; gap: 10px; margin-block: 13px; padding: 13px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+.divider-circuit { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1fr) minmax(0, .65fr); align-items: center; gap: 3px; padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: center; font-size: clamp(.73rem, 1.45vw, .88rem); }
+.divider-circuit > strong { color: var(--blue); }
+.divider-resistor { display: grid; min-width: 0; align-content: center; padding-top: 12px; line-height: 1.15; }
+.divider-resistor svg { width: 100%; height: 17px; }
+.divider-resistor path { fill: none; stroke: var(--blue); stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+.divider-example > label { font-weight: 650; }
+.divider-example input { width: min(100%, 420px); min-height: 26px; accent-color: var(--blue); }
+.divider-readings { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: .85rem; }
+.divider-readings span { display: grid; }
+.divider-readings strong { font-variant-numeric: tabular-nums; }
+
+.build-sequence { display: grid; gap: 8px; margin-top: 13px; }
+.build-progress { display: grid; grid-template-columns: minmax(42px, 1fr) auto; align-items: center; gap: 13px; margin-bottom: 4px; }
+.build-progress-track { height: 5px; border-radius: 4px; overflow: hidden; background: var(--line); }
+.build-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--blue); transition: width 250ms ease-out; }
+.build-progress-status { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.build-step { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.build-step summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 25px minmax(0, 1fr) 18px; align-items: center; min-height: 46px; gap: 10px; padding: 8px 12px; border-radius: 6px; font-size: .94rem; line-height: 1.25; }
+.build-step summary::-webkit-details-marker { display: none; }
+.build-step summary:hover { background: #212838; }
+.build-step summary svg { color: var(--muted); transition: transform 180ms ease-out; }
+.build-step[open] summary svg { transform: rotate(180deg); }
+.build-step-number { display: grid; min-height: 24px; place-items: center; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.build-step[data-checked="true"] .build-step-number { color: var(--blue); background: var(--selected); border-color: #638acb; }
+.build-step-content { padding: 0 13px 12px 47px; }
+.build-step[open] .build-step-content { animation: guide-step-in 210ms ease-out both; }
+.build-step-check { display: flex; align-items: start; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--foreground); font-size: .87rem; cursor: pointer; }
+.build-step-check input { flex: none; width: 17px; height: 17px; margin-top: 3px; accent-color: var(--blue); }
 
 .reference-tabs { max-width: 100%; height: auto; flex-wrap: wrap; justify-content: flex-start; padding: 3px; border: 1px solid var(--line); border-radius: 7px; gap: 3px; }
 .reference-tabs [role="tab"] { flex: 0 0 auto; min-height: 34px; height: auto; padding-inline: 10px; font-size: .88rem; }
@@ -307,10 +359,16 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; font-
   .wiring-board { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; font-size: .87rem; gap: 4px; }
   .wiring-board svg { width: 16px; height: 16px; }
   .pin-table { font-size: .84rem; }
+  .wiring-node { min-height: 60px; }
+  .wire-detail { padding: 8px; }
+  .wire-end { padding: 5px 6px; min-height: 76px; }
+  .wire-link span { font-size: .66rem; }
+  .build-step-content { padding-left: 13px; }
   .command-workspace { grid-template-columns: minmax(0, 1fr); }
   .command-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .wire-link-pulse { animation: none; opacity: 0; }
   *, *::before, *::after {
     animation-duration: .01ms !important;
     scroll-behavior: auto !important;

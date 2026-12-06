@@ -6,13 +6,19 @@ export const chapters = [
   },
   {
     id: "assembly", title: "Parts & assembly",
-    intro: "Dry-fit the printed levels, tracked drive and mounts before installing the electronics.",
+    intro: "Work through the printed chassis, track modules, boards and harness one stage at a time.",
     sections: [["parts-list", "Parts list"], ["assembly-order", "Assembly order"]],
   },
   {
     id: "wiring", title: "Wiring",
-    intro: "Select a connection to see the Mega pins used by the published firmware.",
-    sections: [["pin-map", "Pin map"], ["prototype-schematic", "Prototype schematic"], ["power-checks", "Power checks"]],
+    intro: "Choose a component and terminal to trace its signal, supply or return connection.",
+    sections: [
+      ["pin-map", "Wiring workbench"],
+      ["harness-routing", "Harness routing"],
+      ["power-checks", "Power checks"],
+      ["battery-divider", "Battery divider"],
+      ["prototype-schematic", "Prototype schematic"],
+    ],
   },
   {
     id: "firmware", title: "Firmware upload",
@@ -22,11 +28,11 @@ export const chapters = [
   {
     id: "raspberry-pi", title: "Raspberry Pi setup",
     intro: "Run the published Python app with a compatible camera, desktop session and USB serial connection.",
-    sections: [["python-camera", "Python & camera"], ["serial-device", "Find the serial device"], ["lidar", "Optional LiDAR"]],
+    sections: [["camera-ribbon", "Camera ribbon"], ["python-camera", "Python & camera"], ["serial-device", "Find the serial device"], ["lidar", "Optional LiDAR"]],
   },
   {
     id: "startup", title: "First startup",
-    intro: "Check serial replies, then test the camera and drive with the tracks lifted.",
+    intro: "Check power, serial, video and drive in order, with the tracks lifted.",
     sections: [["preflight", "Preflight"], ["bring-up", "Bring-up sequence"]],
   },
   {

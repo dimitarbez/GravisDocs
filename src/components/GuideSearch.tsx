@@ -21,10 +21,13 @@ const entries = [
   {
     title: "Wiring & pins",
     results: devices.flatMap(device => [
-      { name: device.title, context: device.label, url: `/guide/wiring/?device=${device.id}#pin-map`, keywords: [device.label, device.detail] },
-      ...device.pins.map(([terminal, pin, signal]) => ({
-        name: `${pin} · ${terminal}`, context: device.title, url: `/guide/wiring/?device=${device.id}#pin-map`, keywords: [device.title, signal],
-      })),
+      { name: device.title, context: device.layers.signals.label, url: `/guide/wiring/?device=${device.id}#pin-map`, keywords: [device.layers.signals.detail] },
+      ...(["signals", "power"] as const).flatMap(layer => device.layers[layer].wires.map(([id, terminal, connection, purpose, detail]) => ({
+        name: `${connection} · ${terminal}`,
+        context: `${device.title} · ${layer === "power" ? "Power & loads" : "Signal"}`,
+        url: `/guide/wiring/?device=${device.id}&wire=${id}${layer === "power" ? "&view=power" : ""}#pin-map`,
+        keywords: [device.title, purpose, detail],
+      }))),
     ]),
   },
   {

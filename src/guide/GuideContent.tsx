@@ -4,6 +4,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import cad from "@/images/gravis_chassis_render.jpg"
 import schematic from "@/images/Gravis2.0.jpg"
 import { WiringDiagram } from "./WiringDiagram"
+import { BuildSequence } from "./BuildSequence"
+import { DividerExample } from "./DividerExample"
+import { assemblySteps, startupSteps } from "./build-steps"
 import { CommandExplorer } from "./CommandExplorer"
 import { source, raspberryRepo, firmwareRepo, raspberryRevision, firmwareRevision } from "./sources"
 
@@ -73,20 +76,43 @@ export function GuideContent({ chapter }: { chapter: string }) {
           <p><Link to="/models/">Browse the 3D part catalog</Link> for the printable parts, SolidWorks files and prototype slices.</p>
         </Section>
         <Section id="assembly-order" title="Assembly order">
-          <ol>
-            <li>Dry-fit the front and rear Level 0 pieces, track mounts and battery cradle. Check access to cable paths and moving parts.</li>
-            <li>Fit the drive modules and spacers. Add the next levels and trial-fit the Pi, Mega and driver mounts before tightening fasteners.</li>
-            <li>Center the camera servos before fixing the horns. Check yaw and pitch clearance across the intended travel and leave slack in the camera cable.</li>
-            <li>Mount the strips and DHT22. Route signal wires clear of tracks and pinch points. Use the <Link to="/guide/wiring/">pin map</Link> before making power connections.</li>
-          </ol>
-          <p>Check dimensions, clearances and slicer settings against a test print. The archived G-code targets the original slicing setup, so slice the STL for your own machine and material.</p>
+          <p>Expand each step for fitting and routing details. Your checklist progress is saved in this browser.</p>
+          <BuildSequence id="assembly" steps={assemblySteps} />
         </Section>
       </>
     case "wiring":
       return <>
-        <Section id="pin-map" title="Pin map">
+        <Section id="pin-map" title="Wiring workbench">
+          <p>Choose Signals or Power &amp; loads, then select a component and a row in its terminal table. The highlighted trace shows the two ends of that connection.</p>
           <WiringDiagram />
-          <References><a href={`${source.mega}#L13-L46`}>Pin declarations and constructor calls</a><a href={`${source.driver}#L4-L20`}>L298N argument order</a><a href={source.pixels}>LED strip defaults</a></References>
+          <References><a href={`${source.mega}#L13-L46`}>Firmware pin declarations</a><a href={`${source.driver}#L4-L20`}>L298N argument order</a><a href={source.megaPinout}>Mega 2560 header diagram</a><a href={source.pixels}>LED strip defaults</a></References>
+        </Section>
+        <Section id="harness-routing" title="Harness routing">
+          <ol>
+            <li><strong>Link the controllers.</strong> Run a data USB cable from the Pi’s host port to the Mega. Use the <Link to="/guide/raspberry-pi/#camera-ribbon">Pi’s CSI connector</Link> for the camera ribbon. Keep the two connections accessible with the chassis assembled.</li>
+            <li><strong>Wire each L298N separately.</strong> Use the <Link to="/guide/wiring/?device=front-motors#pin-map">front</Link> and <Link to="/guide/wiring/?device=rear-motors#pin-map">rear</Link> tables by terminal label. Mark the enable, direction and motor output pairs at both ends. Remove any enable jumpers that tie the PWM input to a fixed high level. Check the regulator jumper separately.</li>
+            <li><strong>Check each motor output pair.</strong> On each driver OUT1/OUT2 form channel A and OUT3/OUT4 form channel B. The firmware’s left command drives A and its right command drives B. Verify which physical tracks respond with the chassis raised before closing the harness.</li>
+            <li><strong>Separate signal and load wiring.</strong> Route servo, LED and motor power on their rated branches. Keep the battery tap and DHT22 harness away from motor wiring, and use a shared signal ground.</li>
+            <li><strong>Secure moving cables.</strong> Test the camera ribbon and servo lead slack at the mount. Leave clearance around tracks, pinch points and the driver heatsinks. Label the connectors for front and rear so they can be reinstalled correctly.</li>
+          </ol>
+          <References><a href={source.l298}>L298 bridge and logic supply datasheet</a><a href={`${source.driver}#L37-L51`}>Firmware turn behavior</a><a href={source.dht}>DHT22 wiring and pull-up</a><a href={source.neopixel}>NeoPixel wiring guidance</a></References>
+        </Section>
+        <Section id="power-checks" title="Power checks">
+          <p>The prototype schematic shows a nominal 12 V pack and a 5 V regulator. Use the pack’s measured maximum charged voltage and the ratings on your actual parts when choosing supplies and protection.</p>
+          <dl className="guide-facts">
+            <div><dt>Pack and protection</dt><dd>Identify the battery chemistry and BMS, fuse and disconnect, connector polarity, and wire sizes. Route the protected supply to the motor branch and regulator inputs according to the hardware you selected.</dd></div>
+            <div><dt>Motors and drivers</dt><dd>Check motor voltage and stall current, plus each driver’s motor-terminal voltage range and cooling. Confirm the driver’s logic supply and enable jumpers before applying power.</dd></div>
+            <div><dt>Regulated loads</dt><dd>Check the Pi power input and the regulator outputs for the servos, strips and sensor with the loads disconnected first. Recheck under load once each branch is confirmed.</dd></div>
+            <div><dt>Ground and backfeed</dt><dd>Check return continuity with power removed. Route load returns directly to their supply and share the signal reference with the Mega. Check power-source isolation before combining USB with an external supply.</dd></div>
+          </dl>
+          <p>Enable the control branches for the first serial test with the motor supply isolated. The divider must still see a valid pack reading on A15 for the published firmware to stay out of the low-battery loop.</p>
+          <References><a href={source.megaPower}>Arduino power input guidance</a><a href={source.piPower}>Raspberry Pi power requirements</a><a href={`${source.mega}#L179-L193`}>Firmware low-battery behavior</a></References>
+        </Section>
+        <Section id="battery-divider" title="Battery divider">
+          <p>In the firmware’s model, pack sense positive goes through the 20 kΩ resistor to the A15 tap. The 10 kΩ resistor connects the tap to the shared ground. That puts one third of the pack voltage at the tap. The code assumes a 5 V ADC reference and reports the tap voltage multiplied by three.</p>
+          <DividerExample />
+          <p>The published firmware triggers low battery below 3.2 V at A15, equivalent to about 9.6 V with that ratio. Use this example to interpret the serial output. With A15 disconnected, verify the actual ratio and check the tap at the highest charged pack voltage before connecting the Mega.</p>
+          <References><a href={`${source.mega}#L50-L73`}>Divider math and firmware threshold</a></References>
         </Section>
         <Section id="prototype-schematic" title="Prototype schematic">
           <figure>
@@ -94,15 +120,11 @@ export function GuideContent({ chapter }: { chapter: string }) {
             <figcaption>Original Gravis 2.0 prototype schematic. <a href={schematic} target="_blank" rel="noreferrer">Open full size</a></figcaption>
           </figure>
           <ul>
-            <li>The drawing routes battery sense to <strong>A1</strong> through <strong>7.6 kΩ / 5 kΩ</strong> with a 5.1 V Zener. The firmware reads <strong>A15</strong> and calculates voltage with a <strong>20 kΩ / 10 kΩ</strong> divider and assumed 5 V reference.</li>
-            <li>The drawing places the driver enables at the ends of the D29–D39 and D28–D38 signal ranges. The firmware uses D9/D10 and D11/D12 for PWM, with the rear direction pairs reversed by the constructor.</li>
-            <li>The drawing depicts LEDs and several prototype peripherals. The firmware drives addressable NeoPixel strips and implements handlers for the camera servos, DHT22 and battery sense. The OLED, IR, MQ2, IMU, audio and arm shown in the prototype lack handlers in this revision.</li>
+            <li>The drawing routes battery sense to <strong>A1</strong> through <strong>7.6 kΩ / 5 kΩ</strong> with a 5.1 V Zener. The firmware reads <strong>A15</strong> and uses a <strong>20 kΩ / 10 kΩ</strong> ratio for its voltage calculation.</li>
+            <li>The drawing places the driver enables at the ends of the D29–D39 and D28–D38 signal ranges. The firmware uses D9/D10 and D11/D12 for PWM and reverses the order of both rear direction pairs.</li>
+            <li>The drawing also shows the OLED, IR, MQ2, IMU, audio and arm. The published baseline covers the drive, camera servos, NeoPixel strips, DHT22 and battery sense.</li>
           </ul>
           <References><a href={`${source.mega}#L13-L76`}>Firmware pin map and voltage calculation</a><a href={source.lights}>NeoPixel implementation</a></References>
-        </Section>
-        <Section id="power-checks" title="Power checks">
-          <p>The schematic shows a nominal 12 V pack and 5 V regulator. Verify the actual pack chemistry and maximum charged voltage, BMS and fusing, regulator output and load capacity, wire gauge, and motor stall current. Check the L298N modules’ regulator and enable jumpers, servo and LED supply current, and the shared signal ground.</p>
-          <p>With the Mega disconnected from the divider, measure the tap at the highest expected pack voltage and keep it within the Mega’s analog input range. Confirm which supplies can be connected while USB is plugged in, including any backfeed path.</p>
         </Section>
       </>
     case "firmware":
@@ -115,7 +137,7 @@ git checkout ${firmwareRevision}
 pio run -e ardino-mega
 pio device list
 pio run -e ardino-mega -t upload --upload-port <MEGA_PORT>`}</code></pre>
-          <p>Replace <code>&lt;MEGA_PORT&gt;</code> with the discovered device. Close the Pi application and other serial sessions before uploading.</p>
+          <p>Replace <code>&lt;MEGA_PORT&gt;</code> with the device that disappears when you unplug the Mega. Isolate motor power and close the Pi application and any serial monitors before uploading. A successful build and a successful upload are separate checks. Confirm both in PlatformIO’s output.</p>
           <References><a href={source.board}>PlatformIO project configuration</a><a href={source.platformio}>PlatformIO quick start</a></References>
         </Section>
         <Section id="serial-check" title="Serial check">
@@ -126,6 +148,10 @@ pio run -e ardino-mega -t upload --upload-port <MEGA_PORT>`}</code></pre>
       </>
     case "raspberry-pi":
       return <>
+        <Section id="camera-ribbon" title="Camera ribbon">
+          <p>With Pi power disconnected, identify the camera connector on your Pi and the cable required for that board and camera. Open both connector latches, seat the ribbon squarely with its contacts oriented as shown in the Raspberry Pi diagrams, and close the latches. Leave a loose bend near the pan and tilt mount so its travel does not pull either connector.</p>
+          <References><a href={source.camera}>Camera connectors, cables and software</a></References>
+        </Section>
         <Section id="python-camera" title="Python & camera">
           <p>The app imports <code>PiCamera</code> and <code>PiRGBArray</code> from the legacy <code>picamera</code> stack. Use camera hardware and an OS image that support that stack, which Raspberry Pi documents as deprecated and available in Bullseye and earlier. Current camera stacks use different APIs and require a port.</p>
           <p>Use a Python 3.7–3.10 environment compatible with the pinned NumPy 1.21.6, and make legacy <code>picamera</code> available to that interpreter. The requirements file supplies NumPy, OpenCV, pynput, pyrplidar and pyserial. Confirm wheels or build dependencies for the Pi’s OS and architecture.</p>
@@ -140,7 +166,7 @@ python3 -c "import cv2, numpy, serial, pynput, pyrplidar, picamera"`}</code></pr
         <Section id="serial-device" title="Find the serial device">
           <pre><code>{"ls /dev/ttyUSB* /dev/ttyACM* /dev/serial/by-id/ 2>/dev/null\npython3 -m serial.tools.list_ports -v"}</code></pre>
           <p>Compare the list with the Mega unplugged and reconnected. The app hard-codes <code>/dev/ttyUSB0</code> at <code>115200</code>. If the Mega enumerates at <code>/dev/ttyACM0</code> or another path, edit the serial initializer in <code>main.py</code> to match, or use a stable by-id path if available.</p>
-          <p>Check the device permissions with <code>ls -l</code>. On a system using <code>dialout</code>, add your user to that group if needed and start a new login session. Then run <code>python3 main.py</code>.</p>
+          <p>Check the device owner and group with <code>ls -l</code> and your groups with <code>id -nG</code>. If your distribution assigns serial devices to <code>dialout</code>, add your user to that group when needed and start a new login session. Test serial from the monitor first, then close it and run <code>python3 main.py</code>.</p>
           <References><a href={`${source.pi}#L1-L20`}>Pi serial initialization</a></References>
         </Section>
         <Section id="lidar" title="Optional LiDAR">
@@ -154,12 +180,8 @@ python3 -c "import cv2, numpy, serial, pynput, pyrplidar, picamera"`}</code></pr
           <p>Complete the <Link to="/guide/wiring/#power-checks">power checks</Link> and set the chassis on a stand with all tracks clear. Leave motor power disconnected while checking the USB connection and serial replies.</p>
         </Section>
         <Section id="bring-up" title="Bring-up sequence">
-          <ol>
-            <li>Power the verified control rails and let the Mega finish its startup animation. Check <code>motor:stop</code>, <code>read:battery</code> and <code>read:dht</code> in the serial monitor.</li>
-            <li>Compare the reported voltage with a meter. Confirm that both camera servo horns are centered and move freely.</li>
-            <li>Close the monitor and launch <code>python3 main.py</code> on the Pi. Confirm camera video and the telemetry overlay.</li>
-            <li>With the tracks lifted, enable the verified motor supply. Press <kbd>1</kbd> for the lowest preset, briefly press <kbd>W</kbd>, then release it. Confirm track direction and stopping before testing other controls.</li>
-          </ol>
+          <p>Expand each stage for the bench procedure and mark it complete after checking the result on your robot.</p>
+          <BuildSequence id="startup" steps={startupSteps} />
           <References><a href={source.pi}>Pi startup and keys</a><a href={source.mega}>Mega initialization and handlers</a></References>
         </Section>
       </>
