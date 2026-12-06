@@ -21,22 +21,22 @@ const entries = [
   {
     title: "Wiring & pins",
     results: devices.flatMap(device => [
-      { name: device.title, context: device.label, url: `/guide/wiring?device=${device.id}#pin-map`, keywords: [device.label, device.detail] },
+      { name: device.title, context: device.label, url: `/guide/wiring/?device=${device.id}#pin-map`, keywords: [device.label, device.detail] },
       ...device.pins.map(([terminal, pin, signal]) => ({
-        name: `${pin} · ${terminal}`, context: device.title, url: `/guide/wiring?device=${device.id}#pin-map`, keywords: [device.title, signal],
+        name: `${pin} · ${terminal}`, context: device.title, url: `/guide/wiring/?device=${device.id}#pin-map`, keywords: [device.title, signal],
       })),
     ]),
   },
   {
     title: "Commands",
     results: commands.map(command => ({
-      name: command.tx[0], context: command.action, url: `/guide/controls?command=${command.id}#command-explorer`, keywords: [...command.tx, command.key, command.action],
+      name: command.tx[0], context: command.action, url: `/guide/controls/?command=${command.id}#command-explorer`, keywords: [...command.tx, command.key, command.action],
     })),
   },
   {
     title: "Parts",
     results: stlParts.map(part => ({
-      name: part.name, context: part.filename, url: `/models?part=${part.id}`, keywords: [part.filename, part.id],
+      name: part.name, context: part.filename, url: `/models/?part=${part.id}`, keywords: [part.filename, part.id],
     })),
   },
 ]

@@ -48,7 +48,7 @@ img { max-width: 100%; display: block; }
 }
 .header-inner { height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.26rem; font-weight: 700; letter-spacing: -.045em; }
-.wordmark svg { color: var(--blue); }
+.wordmark img { flex: none; }
 .desktop-nav { align-self: stretch; }
 .desktop-nav nav { height: 100%; display: flex; gap: 34px; }
 .desktop-nav span { display: flex; }

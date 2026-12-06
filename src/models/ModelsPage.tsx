@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useState, type ReactNode } from "react"
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react"
 import { ArrowDown, ArrowUp, Box, Download, Search } from "lucide-react"
 import { Link, useSearchParams } from "react-router-dom"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -24,9 +24,15 @@ class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boole
   }
 }
 
+function PreviewPlaceholder() {
+  return <div className="model-stage"><div className="preview-message" role="status">Loading 3D viewer…</div></div>
+}
+
 export function ModelsPage() {
   const [params, setParams] = useSearchParams()
   const [filter, setFilter] = useState("")
+  const [interactive, setInteractive] = useState(false)
+  useEffect(() => setInteractive(true), [])
   const selected = stlParts.find(part => part.id === params.get("part")) ?? defaultPart
   const format = params.get("format") === "downloads" ? "downloads" : "stl"
   const terms = filter.toLowerCase().trim().split(/\s+/).filter(Boolean)
@@ -81,7 +87,7 @@ export function ModelsPage() {
                   <ul>
                     {group.parts.map(part => <li key={part.path}>
                       {part.format === "STL" ? (
-                        <Link aria-current={part.id === selected.id ? "true" : undefined} to={`/models?part=${part.id}`}>
+                        <Link aria-current={part.id === selected.id ? "true" : undefined} to={`/models/?part=${part.id}`}>
                           {part.name}<span>STL</span>
                         </Link>
                       ) : (
@@ -103,8 +109,8 @@ export function ModelsPage() {
                 <a className="button button-secondary" href={selected.url} download={selected.filename}><Download size={16} /> Download STL</a>
               </div>
               <PreviewBoundary>
-                <Suspense fallback={<div className="model-stage"><div className="preview-message" role="status">Loading 3D viewer…</div></div>}>
-                  <ModelViewport name={selected.name} url={selected.url} />
+                <Suspense fallback={<PreviewPlaceholder />}>
+                  {interactive ? <ModelViewport name={selected.name} url={selected.url} /> : <PreviewPlaceholder />}
                 </Suspense>
               </PreviewBoundary>
             </section>

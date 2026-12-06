@@ -64,20 +64,20 @@ export function GuideContent({ chapter }: { chapter: string }) {
       return <>
         <Section id="parts-list" title="Parts list">
           <dl className="guide-facts">
-            <div><dt>Printed chassis</dt><dd><Link to="/models?part=level-0-front">Level 0 front</Link> and <Link to="/models?part=level-0-back">rear</Link>, levels 1 and 2, spacers, battery cradle and electronics mounts.</dd></div>
+            <div><dt>Printed chassis</dt><dd><Link to="/models/?part=level-0-front">Level 0 front</Link> and <Link to="/models/?part=level-0-back">rear</Link>, levels 1 and 2, spacers, battery cradle and electronics mounts.</dd></div>
             <div><dt>Drive</dt><dd>Four tracked drive modules and two dual-channel L298N drivers. Verify motor voltage, stall current, polarity and mounting hardware.</dd></div>
             <div><dt>Control</dt><dd>Raspberry Pi, compatible CSI camera, data USB cable, and Arduino Mega 2560. A Raspberry Pi 4 holder is available in the model catalog.</dd></div>
             <div><dt>Peripherals</dt><dd>Two camera servos and pan/tilt prints, front and rear NeoPixel-compatible strips, DHT22, and the battery sensing divider.</dd></div>
             <div><dt>Power and fasteners</dt><dd>Battery, regulators, protection, switches, wire and fasteners sized for the actual build. Verify dimensions and ratings against the hardware in hand.</dd></div>
           </dl>
-          <p><Link to="/models">Browse the 3D part catalog</Link> for the printable parts, SolidWorks files and prototype slices.</p>
+          <p><Link to="/models/">Browse the 3D part catalog</Link> for the printable parts, SolidWorks files and prototype slices.</p>
         </Section>
         <Section id="assembly-order" title="Assembly order">
           <ol>
             <li>Dry-fit the front and rear Level 0 pieces, track mounts and battery cradle. Check access to cable paths and moving parts.</li>
             <li>Fit the drive modules and spacers. Add the next levels and trial-fit the Pi, Mega and driver mounts before tightening fasteners.</li>
             <li>Center the camera servos before fixing the horns. Check yaw and pitch clearance across the intended travel and leave slack in the camera cable.</li>
-            <li>Mount the strips and DHT22. Route signal wires clear of tracks and pinch points. Use the <Link to="/guide/wiring">pin map</Link> before making power connections.</li>
+            <li>Mount the strips and DHT22. Route signal wires clear of tracks and pinch points. Use the <Link to="/guide/wiring/">pin map</Link> before making power connections.</li>
           </ol>
           <p>Check dimensions, clearances and slicer settings against a test print. The archived G-code targets the original slicing setup, so slice the STL for your own machine and material.</p>
         </Section>
@@ -151,7 +151,7 @@ python3 -c "import cv2, numpy, serial, pynput, pyrplidar, picamera"`}</code></pr
     case "startup":
       return <>
         <Section id="preflight" title="Preflight">
-          <p>Complete the <Link to="/guide/wiring#power-checks">power checks</Link> and set the chassis on a stand with all tracks clear. Leave motor power disconnected while checking the USB connection and serial replies.</p>
+          <p>Complete the <Link to="/guide/wiring/#power-checks">power checks</Link> and set the chassis on a stand with all tracks clear. Leave motor power disconnected while checking the USB connection and serial replies.</p>
         </Section>
         <Section id="bring-up" title="Bring-up sequence">
           <ol>
@@ -181,7 +181,7 @@ python3 -c "import cv2, numpy, serial, pynput, pyrplidar, picamera"`}</code></pr
           <p>The camera loop polls after 101 frames. It sends <code>read:battery</code>, then <code>read:dht</code> after finding the labeled battery reply.</p>
           <pre><code>{"TX  read:battery\nRX  4.00\nRX  Battery Voltage: 12.00\n\nTX  read:dht\nRX  humidity:45.20%|temperature:22.30c"}</code></pre>
           <p>The battery reply includes the raw ADC pin voltage and the calculated pack voltage. The Pi displays the labeled pack voltage. Humidity is a percentage and temperature is Celsius. A failed DHT read returns <code>Failed to read from DHT sensor!</code>.</p>
-          <p><Link to="/guide/controls?command=battery#command-explorer">Open the telemetry examples in the explorer</Link>.</p>
+          <p><Link to="/guide/controls/?command=battery#command-explorer">Open the telemetry examples in the explorer</Link>.</p>
           <References><a href={`${source.pi}#L92-L138`}>Pi telemetry parsing and overlay</a><a href={`${source.mega}#L50-L88`}>Firmware reply formats</a></References>
         </Section>
         <Section id="low-battery" title="Low-battery behavior">

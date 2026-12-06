@@ -30,7 +30,7 @@ export function GuidePage() {
   const { chapter: id } = useParams()
   const index = chapters.findIndex(chapter => chapter.id === id)
   const chapter = chapters[index]
-  if (!chapter) return <Navigate to="/guide/architecture" replace />
+  if (!chapter) return <Navigate to="/guide/architecture/" replace />
   const previous = chapters[index - 1]
   const next = chapters[index + 1]
 

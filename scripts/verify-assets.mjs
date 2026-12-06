@@ -8,7 +8,11 @@ const expectedCounts = { stl: 56, sldprt: 3, gcode: 16 }
 
 async function listModels(root) {
   const files = await readdir(join(root, "models"), { recursive: true, withFileTypes: true })
-  return files.filter(file => file.isFile()).map(file => join(file.parentPath, file.name).slice(root.length + 1)).sort()
+  return files
+    .filter(file => file.isFile())
+    .map(file => join(file.parentPath, file.name).slice(root.length + 1))
+    .filter(path => root !== "dist" || path !== "models/index.html")
+    .sort()
 }
 
 assert.equal(new Set(entries).size, entries.length, "Catalog paths must be unique")

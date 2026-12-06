@@ -47,5 +47,5 @@ export const chapters = [
 ] as const
 
 export function chapterUrl(id: string, section?: string) {
-  return `/guide/${id}${section ? `#${section}` : ""}`
+  return `/guide/${id}/${section ? `#${section}` : ""}`
 }
