@@ -1,0 +1,11 @@
+{
+  "/about": "/guide/architecture",
+  "/make": "/guide/assembly",
+  "/3d-models": "/models",
+  "/model": "/models",
+  "/code-documentation": "/guide/firmware",
+  "/docs": "/guide/architecture",
+  "/docs/getting-started": "/guide/architecture",
+  "/docs/user-guide": "/guide/controls",
+  "/docs/api": "/guide/controls"
+}
