@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dimitarbez.github.io/GravisDocs/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/architecture/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/assembly/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/wiring/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/firmware/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/raspberry-pi/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/startup/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/controls/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/telemetry/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/guide/troubleshooting/</loc></url>
+  <url><loc>https://dimitarbez.github.io/GravisDocs/models/</loc></url>
+</urlset>
